@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script type="module" src="app.js" defer></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+    }
+    .glass {
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body class="min-h-screen p-6 text-white">
+
+ <!-- Header -->
+<header class="glass p-4 mb-6 flex justify-between items-center shadow-lg">
+  <h1 class="text-2xl font-bold">Admin Dashboard</h1>
+  <div class="flex gap-3">
+    <button onclick="openModal()" class="bg-cyan-500 hover:bg-cyan-600 text-white px-4 py-2 rounded-lg">
+      Add Product
+    </button>
+    <button id="logout" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">
+      Logout
+    </button>
+  </div>
+</header>
+
+
+
+  <section id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+
+  </section>
+
+  <!-- Modal -->
+  <div id="productModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex justify-center items-center">
+    <div class="glass p-6 w-full max-w-md shadow-xl">
+      <h2 class="text-xl font-bold mb-4">Product Details</h2>
+      <div class="space-y-4">
+        <div>
+          <label class="block text-sm mb-1">Product Name</label>
+          <input id="p-name" type="text" class="w-full px-4 py-2 rounded-lg bg-white/10 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+        </div>
+        <div>
+          <label class="block text-sm mb-1">Description</label>
+          <input id="p-des" type="text" class="w-full px-4 py-2 rounded-lg bg-white/10 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+        </div>
+        <div>
+          <label class="block text-sm mb-1">Price</label>
+          <input id="p-price" type="number" class="w-full px-4 py-2 rounded-lg bg-white/10 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+        </div>
+        <div>
+          <label class="block text-sm mb-1">Image URL</label>
+          <input id="p-img" type="url" class="w-full px-4 py-2 rounded-lg bg-white/10 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+        </div>
+        <div class="flex justify-end gap-3">
+          <button onclick="closeModal()" class="px-4 py-2 rounded-lg bg-gray-500 hover:bg-gray-600">
+            Cancel
+          </button>
+          <button id="p-save" class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-600">
+            Save
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal() {
+      document.getElementById('productModal').classList.remove('hidden');
+    }
+    function closeModal() {
+      document.getElementById('productModal').classList.add('hidden');
+    }
+  </script>
+
+</body>
+</html>

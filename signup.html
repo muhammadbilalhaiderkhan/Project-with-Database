@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="module" src="app.js" defer></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1f1c2c 0%, #928dab 100%);
+    }
+    .glass {
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      background-color: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center">
+
+  <div class="glass p-8 w-full max-w-md shadow-2xl">
+    <h2 class="text-3xl font-bold text-white text-center mb-6 drop-shadow-md">Create Account</h2>
+
+    <form class="space-y-5">
+
+      <div>
+        <label class="text-white text-sm block mb-1" >Email</label>
+        <input id="s-email" type="email" placeholder="you@example.com" required
+          class="w-full px-4 py-2 rounded-xl bg-white/10 text-white placeholder-white/60 border border-white/20 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+      </div>
+
+      <div>
+        <label class="text-white text-sm block mb-1" >Password</label>
+        <input id="s-pass" type="password" placeholder="••••••••" required
+          class="w-full px-4 py-2 rounded-xl bg-white/10 text-white placeholder-white/60 border border-white/20 focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+      </div>
+    </form>
+
+    <button id="s-btn"
+      class="mt-7 w-full py-2 rounded-xl bg-cyan-500 hover:bg-cyan-600 text-white font-semibold transition duration-200">
+      Sign Up
+    </button>
+
+    <p class="text-center text-white mt-5 text-sm">
+      Already have an account?
+      <a href="./login.html" class="underline text-cyan-300 hover:text-cyan-200">Log In</a>
+    </p>
+  </div>
+
+</body>
+</html>
