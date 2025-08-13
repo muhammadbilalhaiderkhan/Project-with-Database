@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TastyBite - User Page</title>
+  <script type="module" src="app.js" defer></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .glass {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white">
+
+  <!-- Navbar -->
+  <nav class="glass p-4 flex justify-between items-center shadow-lg">
+    <h1 class="text-orange-400 text-2xl font-bold">TastyBite</h1>
+    <div class="flex items-center gap-4">
+      <button id="cartBtn" class="bg-gray-700 hover:bg-gray-600 text-white px-4 py-2 rounded-lg shadow transition">
+        🛒 Cart
+      </button>
+      <button id="logoutBtn" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg shadow transition">
+        Logout
+      </button>
+    </div>
+  </nav>
+
+  <!-- Welcome Section -->
+  <section class="max-w-6xl mx-auto mt-8 px-4">
+    <h2 id="welcomeMsg" class="text-3xl font-semibold">Welcome, User!</h2>
+    <p class="mt-2 text-gray-400">Here's what's cooking today 🍽️</p>
+  </section>
+
+  <!-- Food Items -->
+  <section id="main" class="max-w-6xl mx-auto mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 px-4">
+  </section>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="fixed inset-0 bg-black bg-opacity-50 hidden justify-center items-center">
+    <div class="bg-white text-gray-900 rounded-lg w-96 p-6 relative">
+      <h2 class="text-xl font-bold mb-4">Your Cart</h2>
+      <div id="cartItems" class="space-y-3">
+        <!-- Example product -->
+        <div class="flex justify-between items-center border-b pb-2">
+          <span>Burger</span>
+          <span class="font-bold">$5.99</span>
+        </div>
+        <div class="flex justify-between items-center border-b pb-2">
+          <span>Pizza</span>
+          <span class="font-bold">$8.50</span>
+        </div>
+      </div>
+      <button id="closeCart" class="absolute top-3 right-3 text-gray-500 hover:text-gray-800 text-lg">&times;</button>
+    </div>
+  </div>
+
+  <!-- Modal Script -->
+  <script>
+    const cartBtn = document.getElementById('cartBtn');
+    const cartModal = document.getElementById('cartModal');
+    const closeCart = document.getElementById('closeCart');
+
+    cartBtn.addEventListener('click', () => {
+      cartModal.classList.remove('hidden');
+      cartModal.classList.add('flex');
+    });
+
+    closeCart.addEventListener('click', () => {
+      cartModal.classList.add('hidden');
+      cartModal.classList.remove('flex');
+    });
+
+    // Close on outside click
+    cartModal.addEventListener('click', (e) => {
+      if (e.target === cartModal) {
+        cartModal.classList.add('hidden');
+        cartModal.classList.remove('flex');
+      }
+    });
+  </script>
+
+</body>
+</html>

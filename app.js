@@ -1,6 +1,6 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-import { getFirestore, collection, addDoc, getDocs, doc, deleteDoc, updateDoc, updateField } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import { getFirestore, collection, addDoc, getDocs, doc, deleteDoc, updateDoc } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 
 const firebaseConfig = {
@@ -53,7 +53,17 @@ if (lbtnEl) {
       .then((userCredential) => {
         const user = userCredential.user;
         alert(`${user.email} login Successfully!`)
-        window.location = './dashboard.html'
+
+        const adminEmail = 'admin@gmail.com'
+      
+        if(user.email === adminEmail){
+          window.location.href = './dashboard.html'
+        }
+
+        else{
+          window.location.href = './user.html'
+        }
+
       })
       .catch((error) => {
         const errorCode = error.code;
@@ -66,8 +76,17 @@ if (lbtnEl) {
 
 
 let logout = document.querySelector('#logout');
+let logoutEl = document.querySelector('#logoutBtn');
 if (logout) {
   logout.addEventListener('click', () => {
+    signOut(auth);
+    alert('logout');
+    window.location.href = '/login.html';
+  });
+}
+
+else if(logoutEl){
+  logoutEl.addEventListener('click', () => {
     signOut(auth);
     alert('logout');
     window.location.href = '/login.html';
@@ -85,6 +104,8 @@ onAuthStateChanged(auth, (user) => {
 
 
 let pBtn = document.getElementById('p-save');
+
+if(pBtn){
 pBtn.addEventListener('click', async () => {
   let nameEl = document.getElementById('p-name').value.trim();
   let desEl = document.getElementById('p-des').value.trim();
@@ -105,10 +126,12 @@ pBtn.addEventListener('click', async () => {
     imgEl = '';
 
     readData()
+    items()
   } catch (e) {
     console.error("Error adding document: ", e);
   }
 })
+}
 
 let getcontainer = document.getElementById('productGrid');
 
@@ -134,9 +157,8 @@ let readData = async () => {
   </div>
     `
   });
+  readData()
 }
-
-readData()
 
 async function delItem(e){
   getcontainer.innerHTML ='';
@@ -151,5 +173,79 @@ async function editItem(e) {
 
   await updateDoc(cityRef, {
      capital: deleteField()
+  });
+}
+
+
+let mainEl = document.getElementById('main');
+
+if(mainEl){
+let items = async () => {
+  mainEl.innerHTML = '';
+
+  const querySnapshot = await getDocs(collection(db, "items"));
+  querySnapshot.forEach((doc) => {
+    mainEl.innerHTML += `  
+<div class="glass p-4 shadow-lg">
+  <img src="${doc.data().imgEl}" alt="Product" class="rounded-lg mb-3">
+  <h3 class="text-lg font-semibold">${doc.data().nameEl}</h3>
+  <p class="text-sm text-gray-300">${doc.data().desEl}</p>
+  <p class="text-lg font-bold text-cyan-400 mt-1">$${doc.data().priceEl}</p>
+  <div class="flex gap-2 mt-3">
+    <button onclick = 'addtocart("${doc.id}")' 
+    class="flex-1 bg-blue-500 hover:bg-blue-600 text-white py-2 rounded-lg">
+      Add to Cart
+    </button>
+  </div>
+    `
+  });
+}
+  items()
+}
+
+async function addToCart(product) {
+  const user = auth.currentUser;
+  if (!user) {
+    alert("Please login to add items to cart.");
+    return;
+  }
+
+  try {
+    // Firestore: users/{uid}/cart
+    const cartRef = collection(db, "users", user.uid, "cart");
+
+    await addDoc(cartRef, product);
+
+    alert(`${product.nameEl} added to cart!`);
+  } catch (err) {
+    console.error("Error adding to cart:", err);
+    alert("Failed to add to cart.");
+  }
+}
+
+
+async function loadCart() {
+  const user = auth.currentUser;
+  if (!user) return;
+
+  const cartRef = collection(db, "users", user.uid, "cart");
+  const querySnapshot = await getDocs(cartRef);
+
+  let cartItemsEl = document.getElementById('cartItems');
+  cartItemsEl.innerHTML = '';
+
+  if (querySnapshot.empty) {
+    cartItemsEl.innerHTML = '<p class="text-gray-500">Your cart is empty.</p>';
+    return;
+  }
+
+  querySnapshot.forEach((doc) => {
+    const data = doc.data();
+    cartItemsEl.innerHTML += `
+      <div class="flex justify-between items-center border-b pb-2 mb-2">
+        <span>${data.nameEl}</span>
+        <span class="font-bold text-blue-500">$${data.priceEl}</span>
+      </div>
+    `;
   });
 }
